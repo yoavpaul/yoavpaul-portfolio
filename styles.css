@@ -793,8 +793,7 @@ button.photo-box {
 }
 
 /* The controls of a book, on the page and on its own screen (book-pages.js): thin arrows on its sides
-   (‹ the next pages, › the pages before: it is in Hebrew) and ❚❚ under it for a second after a click,
-   in its empty edges.
+   (‹ the next pages, › the pages before: it is in Hebrew) and ❚❚ / ▷ under it (see "Book viewer").
    Red under the mouse, like the other arrows */
 .book-control {
   position: absolute;
@@ -824,39 +823,6 @@ button.photo-box {
   right: 0;
   top: 50%;
   transform: translateY(-50%);
-}
-
-.book-pause-sign,
-.book-play {
-  left: 50%;
-  bottom: 0;
-  transform: translateX(-50%);
-  padding: 8px;
-}
-
-.book-pause-sign {
-  cursor: default;
-  pointer-events: none;
-}
-
-.book-pause-sign[hidden],
-.book-play[hidden] {
-  display: none;
-}
-
-/* ❚❚ and ▷: small (12px); ▷ is filled */
-.book-pause-sign svg,
-.book-play svg {
-  width: 12px;
-  height: 12px;
-}
-
-.book-play path {
-  fill: currentColor;
-}
-
-.book-pause-sign path {
-  fill: none;
 }
 
 /* ===== Photography and graphics pages: a click on a work opens its own screen (works-screens.js) =====
@@ -1886,3 +1852,67 @@ body.has-dark-panel .panel-nav {
   }
 }
 
+/* ===== Book viewer (book-viewer.js): a book big, with a strip of all its pages =====
+   It uses the look of the big gallery (.lightbox) */
+.book-viewer .book-viewer-pages {
+  max-height: calc(100vh - 220px);
+  max-height: calc(100dvh - 220px);
+  margin-bottom: 110px; /* room for the strip under it */
+}
+
+.book-viewer .book-viewer-count {
+  bottom: 120px;
+  white-space: pre;
+}
+
+.book-viewer-strip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 16px;
+  display: flex;
+  justify-content: safe center;
+  gap: 8px;
+  padding: 0 24px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  direction: rtl; /* the books are in Hebrew: the cover on the right, the next pages to its left */
+}
+
+.book-viewer .book-viewer-strip button {
+  position: static;
+  flex: none;
+  padding: 0;
+  border: 1px solid transparent;
+  background: none;
+  opacity: 0.55;
+  cursor: pointer;
+}
+
+.book-viewer .book-viewer-strip button:hover,
+.book-viewer .book-viewer-strip button.is-current {
+  opacity: 1;
+}
+
+.book-viewer .book-viewer-strip button.is-current {
+  border-color: var(--color-accent);
+}
+
+.book-viewer-strip img {
+  display: block;
+  height: 72px;
+  width: auto;
+}
+
+/* ❚❚ / ▷ under a book on its screen: stops / starts the turning by itself (book-pages.js) */
+.book-toggle {
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  padding: 8px;
+}
+
+.book-toggle svg {
+  width: 12px;
+  height: 12px;
+}
