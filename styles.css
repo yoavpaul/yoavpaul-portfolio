@@ -882,8 +882,9 @@ button.photo-box {
 
 .lightbox-photo {
   max-width: calc(100vw - 160px);
-  max-height: calc(100vh - 120px);
-  max-height: calc(100dvh - 120px);
+  max-height: calc(100vh - 160px); /* room for the description and the count under it */
+  max-height: calc(100dvh - 160px);
+  margin-bottom: 40px;
   object-fit: contain;
 }
 
@@ -921,6 +922,20 @@ button.photo-box {
   right: 24px;
 }
 
+/* The description of the photo, above "3 / 10" */
+.lightbox-caption {
+  position: absolute;
+  bottom: 46px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(90vw, 900px);
+  margin: 0;
+  font-family: var(--font-nav);
+  font-size: var(--size-nav);
+  text-align: center;
+  color: var(--color-text);
+}
+
 .lightbox-count {
   position: absolute;
   bottom: 20px;
@@ -938,9 +953,10 @@ button.photo-box {
 .lightbox-frame.is-cropped {
   position: relative;
   overflow: hidden;
-  width: min(calc(100vw - 160px), calc((100vh - 120px) * var(--ratio)));
-  width: min(calc(100vw - 160px), calc((100dvh - 120px) * var(--ratio)));
+  width: min(calc(100vw - 160px), calc((100vh - 160px) * var(--ratio)));
+  width: min(calc(100vw - 160px), calc((100dvh - 160px) * var(--ratio)));
   aspect-ratio: var(--ratio);
+  margin-bottom: 40px;
 }
 
 .lightbox-frame.is-cropped .lightbox-photo {

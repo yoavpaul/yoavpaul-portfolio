@@ -1,5 +1,6 @@
-// Photography and branding pages: on a work's own screen, a tag "View" shows next to the mouse
-// over a photo (or a logo), and a click on it opens it big, on the whole screen
+// Photography and branding pages: on a work's own screen, a tag next to the mouse over a photo (or a logo)
+// says what is in it (its description, alt), and a click on it opens it big, on the whole screen,
+// with the description under it
 // (the whole photo, not cut). Inside the big gallery:
 //   - ‹ › on the sides (or the arrow keys ← →) go to the photo before / after in the same work
 //     (after the last one comes the first),
@@ -27,12 +28,21 @@
     <button class="lightbox-prev" type="button" aria-label="Photo before">${line("M15 4 7 12l8 8")}</button>
     <button class="lightbox-next" type="button" aria-label="Photo after">${line("m9 4 8 8-8 8")}</button>
     <button class="lightbox-close" type="button" aria-label="Close">${line("m5 5 14 14M19 5 5 19")}</button>
+    <p class="lightbox-caption"></p>
     <p class="lightbox-count"></p>`;
   document.body.appendChild(gallery);
 
   const frame = gallery.querySelector(".lightbox-frame");
   const bigPhoto = gallery.querySelector(".lightbox-photo");
   const count = gallery.querySelector(".lightbox-count");
+  const caption = gallery.querySelector(".lightbox-caption");
+
+  // What is in a photo: its description (alt), without the work's name before ":"
+  // ("Megi Solar: holding two tree trunks" -> "Holding two tree trunks")
+  const describe = (img) => {
+    const text = img.alt.includes(": ") ? img.alt.slice(img.alt.indexOf(": ") + 2) : img.alt;
+    return text.charAt(0).toUpperCase() + text.slice(1);
+  };
   let photos = []; // the photos of the work (their <img> on the work's screen)
   let index = 0;   // which one shows now
 
@@ -55,6 +65,7 @@
       }
     }
     count.textContent = (index + 1) + " / " + photos.length;
+    caption.textContent = describe(photo);
   };
 
   const open = (screen, photo) => {
@@ -80,9 +91,14 @@
   document.addEventListener("pointermove", (event) => {
     const overPhoto = event.pointerType === "mouse" && gallery.hidden && event.target.closest(PHOTOS_ON_A_SCREEN);
     tag.classList.toggle("is-shown", Boolean(overPhoto));
-    // A small photo of the merchandise gallery says what it is ("Reflective hat, worn"); the others say "View"
-    if (overPhoto) tag.textContent = overPhoto.closest(".merch-thumb") ? overPhoto.alt : "View";
-    if (overPhoto) tag.style.transform = `translate(${event.clientX + 14}px, ${event.clientY + 22}px)`;
+    // It says what is in the photo ("Reflective hat, worn"; "View" if a photo has no description)
+    if (overPhoto) tag.textContent = describe(overPhoto) || "View";
+    if (overPhoto) {
+      // Next to the mouse, on its right; near the right edge of the screen, on its left (so it isn't cut)
+      const roomOnRight = event.clientX + 14 + tag.offsetWidth < window.innerWidth - 8;
+      const x = roomOnRight ? event.clientX + 14 : event.clientX - 14 - tag.offsetWidth;
+      tag.style.transform = `translate(${x}px, ${event.clientY + 22}px)`;
+    }
   });
   document.addEventListener("click", () => tag.classList.remove("is-shown"));
 
