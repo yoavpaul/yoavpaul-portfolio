@@ -792,7 +792,7 @@ button.photo-box {
   display: block;
 }
 
-/* The controls of a book on its own screen (book-pages.js): thin arrows on its sides
+/* The controls of a book, on the page and on its own screen (book-pages.js): thin arrows on its sides
    (‹ the next pages, › the pages before: it is in Hebrew) and ❚❚ under it for a second after a click,
    in its empty edges.
    Red under the mouse, like the other arrows */
@@ -826,23 +826,33 @@ button.photo-box {
   transform: translateY(-50%);
 }
 
-.book-pause-sign {
+.book-pause-sign,
+.book-play {
   left: 50%;
   bottom: 0;
   transform: translateX(-50%);
   padding: 8px;
+}
+
+.book-pause-sign {
   cursor: default;
   pointer-events: none;
 }
 
-.book-pause-sign[hidden] {
+.book-pause-sign[hidden],
+.book-play[hidden] {
   display: none;
 }
 
-/* ❚❚: small (12px) */
-.book-pause-sign svg {
+/* ❚❚ and ▷: small (12px); ▷ is filled */
+.book-pause-sign svg,
+.book-play svg {
   width: 12px;
   height: 12px;
+}
+
+.book-play path {
+  fill: currentColor;
 }
 
 .book-pause-sign path {
@@ -1190,6 +1200,7 @@ button.photo-box {
 
 /* ===== The books (graphics page: 1+1= and the Soccer notebook): book-pages.js turns their pages on a click ===== */
 .book {
+  position: relative; /* its arrows and ❚❚ are placed inside it */
   cursor: pointer;
 }
 
@@ -1875,15 +1886,3 @@ body.has-dark-panel .panel-nav {
   }
 }
 
-/* ===== Parallax (parallax.js): the picture moves a little inside its frame while the page scrolls ===== */
-.parallax-on .figma-column > .photo-overlay img,
-.parallax-on .figma-column > .photo-overlay video,
-.parallax-on .figma-column > .photo-box:not(.book) img {
-  transform: translateY(var(--parallax, 0px)) scale(var(--parallax-scale, 1));
-  will-change: transform;
-}
-
-/* (not the book inside the Soccer row: it stays still) */
-.parallax-on .figma-column > .photo-overlay .book img {
-  transform: none;
-}

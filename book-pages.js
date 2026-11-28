@@ -1,11 +1,10 @@
 // The books on the graphics page: 1+1= and the On The Line - Soccer notebook
 // (on the page, and their copies on the works' own screens, see works-screens.js).
-// Both are in Hebrew, so they open from right to left.
-// At first each one turns its pages by itself, one every second, again and again (like a video).
-// A click on a book stops that, and from then on its pages turn with clicks:
-// a click on the left half shows the next pages, a click on the right half the pages before.
-// On a book's own screen it also has arrows on its sides (‹ next, › before). After a click ❚❚ shows
-// for a second under it, and a few seconds after the last click it turns by itself again.
+// Both are in Hebrew, so they open from right to left. Each one turns its pages by itself, one every second.
+// On its own screen it has arrows on its sides: ‹ on the left = the next pages, › on the right = the pages before.
+// - On the page: no controls, a click on the book opens its screen (works-screens.js).
+// - On its own screen: a click on the book stops the turning (❚❚ for a second, then a small ▷ under it),
+//   and another click (or ▷) starts it again. The arrows turn the pages and it stays stopped.
 // The keyboard works too: the left arrow = next, the right arrow = back (after Tab to the book).
 //
 // Every picture of a book is an image, 00 is the cover. Each book says in graphics.html:
@@ -52,6 +51,8 @@
       timer = setInterval(() => showPage(page + 1), turnEvery);
     }
 
+    const inScreen = book.closest(".project-panel") !== null; // on a work's own screen (not on the page)
+
     // The first click (or key) stops the turning by itself
     // (on the book's screen updatePlayButton shows ❚❚ and starts it again later, see below)
     let updatePlayButton = () => {};
@@ -61,25 +62,11 @@
       updatePlayButton();
     };
 
-    // A book on the page (inside a work that opens its own screen): a click opens the screen,
-    // so here it only turns its pages by itself. Its copy on the screen turns with clicks
-    if (book.closest("[data-panel]")) continue;
-
-    book.addEventListener("click", (event) => {
-      stopTurningByItself();
-      const box = book.getBoundingClientRect();
-      const onRightHalf = event.clientX > box.left + box.width / 2;
-      // On the cover every click opens the book
-      if (onRightHalf && page > 0) {
-        showPage(page - 1);
-      } else {
-        showPage(page + 1);
-      }
-    });
-
-    // On the book's own screen: arrows on its sides, and ❚❚ under it for a second after a click.
-    // ‹ on the left = the next pages, › on the right = the pages before (like a click on that half).
-    if (book.closest(".project-panel")) {
+    // On the book's own screen: arrows on its sides, and ❚❚ / ▷ under it.
+    // ‹ on the left = the next pages, › on the right = the pages before.
+    // They are inside the book, so a click on them must not reach the book (stopPropagation).
+    // (On the page the book has no controls: a click on it opens its screen)
+    if (inScreen) {
       const line = (path) => `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="${path}" fill="none" stroke="currentColor" stroke-width="1.25"/></svg>`;
       const makeButton = (className, label, path, onClick) => {
         const button = document.createElement("button");
@@ -87,8 +74,11 @@
         button.className = "book-control " + className;
         button.setAttribute("aria-label", label);
         button.innerHTML = line(path);
-        button.addEventListener("click", onClick);
-        book.after(button); // next to the book, in its box (not inside it, so it doesn't turn a page too)
+        button.addEventListener("click", (event) => {
+          event.stopPropagation();
+          onClick();
+        });
+        book.appendChild(button);
         return button;
       };
       makeButton("book-forward", "Next pages", "M15 4 7 12l8 8", () => {
@@ -99,28 +89,56 @@
         stopTurningByItself();
         showPage(page - 1);
       });
-      // No play button: every click (on the book or an arrow) shows ❚❚ for a second,
-      // and when nobody clicks for a few seconds it starts turning by itself again
-      const AUTO_AGAIN_AFTER = 3000; // milliseconds without clicks before it turns by itself again
+      // ❚❚ for a second: shows that the turning stopped
       const pauseSign = document.createElement("span");
       pauseSign.className = "book-control book-pause-sign";
       pauseSign.setAttribute("aria-hidden", "true");
       pauseSign.innerHTML = line("M9 6v12M15 6v12");
       pauseSign.hidden = true;
-      book.after(pauseSign);
+      book.appendChild(pauseSign);
       let signTimer = null;
-      let againTimer = null;
-      updatePlayButton = () => {
-        pauseSign.hidden = false; // ❚❚ for a second
+      const flashPauseSign = () => {
+        pauseSign.hidden = false;
         clearTimeout(signTimer);
         signTimer = setTimeout(() => (pauseSign.hidden = true), 1000);
-        clearTimeout(againTimer);
-        againTimer = setTimeout(() => {
-          showPage(page + 1);
-          timer = setInterval(() => showPage(page + 1), turnEvery);
-        }, AUTO_AGAIN_AFTER);
       };
+      const startTurning = () => {
+        if (timer) return;
+        showPage(page + 1);
+        timer = setInterval(() => showPage(page + 1), turnEvery);
+        updatePlayButton();
+      };
+
+      // On the book's own screen: it stays stopped until it is started again (it doesn't run away
+      // while someone reads). A small filled ▷ under it shows that it stopped; a click on it, or on the
+      // book, starts it again
+      const playButton = makeButton("book-play", "Turn the pages by itself", "M7 4v16l13-8z", startTurning);
+      updatePlayButton = () => {
+        playButton.hidden = true;
+        if (timer) return;
+        flashPauseSign(); // first ❚❚ for a second, then ▷ in the same place
+        setTimeout(() => {
+          if (!timer) playButton.hidden = false;
+        }, 1000);
+      };
+      playButton.hidden = true;
     }
+
+    // A book on the page (inside a work that opens its own screen): a click opens the screen,
+    // so here it only turns its pages by itself. Its copy on the screen turns with clicks
+    if (book.closest("[data-panel]")) continue;
+
+    // On its own screen a click on the book stops the turning, and another click starts it again
+    // (like a video). The arrows turn the pages
+    book.addEventListener("click", () => {
+      if (timer) {
+        stopTurningByItself();
+      } else {
+        showPage(page + 1);
+        timer = setInterval(() => showPage(page + 1), turnEvery);
+        updatePlayButton();
+      }
+    });
 
     book.addEventListener("keydown", (event) => {
       // (the arrow keys turn the book's pages, so they don't also scroll its screen: stopPropagation)

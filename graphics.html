@@ -52,11 +52,12 @@
     </aside>
 
     <!-- I'M HERE? (Tartoctober posters): a row with the 3 posters. On the page only the first poster shows
-         (data-stays-closed); all three are on the work's own screen.
+         (data-stays-closed); all three are on the work's own screen. The poster (523 wide) is centered between
+         the two books: its middle at 827, between their open pages' middles (1+1= 800, Soccer 854), so left 565.5.
          --x, --y = where each poster starts, --w, --h = its size (Figma frame "Im here?"), 9 apart like the photography page.
          In the text layout the first poster is smaller (484 instead of 523), so the whole row is
          made smaller the same way: --scale-open = 484 / 523 -->
-    <div id="im-here" class="photo-overlay from-left" data-stays-closed style="--left: 448; --space-before: 179; --left-open: 478; --space-open: 237; --scale-open: 0.9254;">
+    <div id="im-here" class="photo-overlay from-left" data-stays-closed style="--left: 565.5; --space-before: 179; --left-open: 478; --space-open: 237; --scale-open: 0.9254;">
       <div class="photo-overlay-row" style="--width: 1587;">
         <span class="photo-box" style="--width: 523; --height: 740; --width-open: 484; --height-open: 684;">
           <img src="images/tartakover-poster.webp" width="1697" height="2400" alt="I'M HERE? poster, red">
@@ -65,7 +66,7 @@
         <div style="--x: 1064; --y: 0; --w: 523; --h: 739;"><img src="images/tartakover-poster-green.webp" width="1697" height="2400" alt="I'M HERE? poster, green" loading="lazy"></div>
       </div>
     </div>
-    <p class="photo-caption from-left" style="--left: 448; --space-before: 33; --left-open: 478; --space-open: 28; --width: 391; --height: 38;"><button class="caption-button" type="button" aria-expanded="false" aria-controls="text-im-here" data-row="im-here">I’M HERE?</button></p>
+    <p class="photo-caption from-left" style="--left: 565.5; --space-before: 33; --left-open: 478; --space-open: 28; --width: 391; --height: 38;"><button class="caption-button" type="button" aria-expanded="false" aria-controls="text-im-here" data-row="im-here">I’M HERE?</button></p>
 
     <aside class="project-text" id="text-im-here" style="--top: 847;" hidden>
       <h2>I’m Here? — Lino Prints Series</h2>
@@ -149,7 +150,7 @@
   <script src="photo-overlays.js"></script>
   <script src="book-pages.js"></script>
   <script src="project-panels.js"></script>
-  <!-- The pictures move a little inside their frames while the page scrolls (see the file) -->
+  <!-- Each work moves a little with its frame while the page scrolls (see the file) -->
   <script src="parallax.js"></script>
   <script src="panel-nav.js"></script>
   <script src="top-bar-menu.js"></script>
