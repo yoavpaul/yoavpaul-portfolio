@@ -22,13 +22,14 @@
   gallery.setAttribute("aria-label", "Photo");
   gallery.hidden = true;
   gallery.innerHTML = `
-    <img class="lightbox-photo" alt="">
+    <div class="lightbox-frame"><img class="lightbox-photo" alt=""></div>
     <button class="lightbox-prev" type="button" aria-label="Photo before">${line("M15 4 7 12l8 8")}</button>
     <button class="lightbox-next" type="button" aria-label="Photo after">${line("m9 4 8 8-8 8")}</button>
     <button class="lightbox-close" type="button" aria-label="Close">${line("m5 5 14 14M19 5 5 19")}</button>
     <p class="lightbox-count"></p>`;
   document.body.appendChild(gallery);
 
+  const frame = gallery.querySelector(".lightbox-frame");
   const bigPhoto = gallery.querySelector(".lightbox-photo");
   const count = gallery.querySelector(".lightbox-count");
   let photos = []; // the photos of the work (their <img> on the work's screen)
@@ -39,6 +40,17 @@
     const photo = photos[index];
     bigPhoto.src = photo.getAttribute("src"); // the full photo (not the small copy)
     bigPhoto.alt = photo.alt;
+    // A photo that shows only part of its file (like Dissociative self: the file has white around it)
+    // is cut the same way here, so it is big, not lost in the white
+    const isCropped = photo.classList.contains("is-cropped");
+    frame.classList.toggle("is-cropped", isCropped);
+    if (isCropped) {
+      const box = photo.parentElement.getBoundingClientRect();
+      frame.style.setProperty("--ratio", box.width / box.height);
+      for (const name of ["--img-top", "--img-left", "--img-width", "--img-height"]) {
+        bigPhoto.style.setProperty(name, photo.style.getPropertyValue(name));
+      }
+    }
     count.textContent = (index + 1) + " / " + photos.length;
   };
 
