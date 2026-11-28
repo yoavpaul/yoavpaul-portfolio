@@ -1,4 +1,4 @@
-// Photography and branding pages: on a work's own screen, a tag next to the mouse over a photo (or a logo)
+// Photography, branding and graphics pages: on a work's own screen, a tag next to the mouse over a photo (or a logo)
 // says what is in it (its description, alt), and a click on it opens it big, on the whole screen,
 // with the description under it
 // (the whole photo, not cut). Inside the big gallery:
@@ -12,8 +12,9 @@
 {
   // The photos on a work's screen: photography (.photo-panel-photo) and branding (.panel-item)
   // (not the big photo of the festival's merchandise gallery: it is already big, merch-gallery.js)
-  const PHOTOS = ".photo-panel-photo img, .panel-item:not(.merch-big) img";
-  const PHOTOS_ON_A_SCREEN = ".project-panel .photo-panel-photo img, .project-panel .panel-item:not(.merch-big) img";
+  // (".photo-panel-photo > img": not the books, a click on a book opens its own viewer, book-viewer.js)
+  const PHOTOS = ".photo-panel-photo > img, .panel-item:not(.merch-big) img";
+  const PHOTOS_ON_A_SCREEN = ".project-panel .photo-panel-photo > img, .project-panel .panel-item:not(.merch-big) img";
 
   const line = (path) => `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="${path}" fill="none" stroke="currentColor" stroke-width="1.25"/></svg>`;
 
@@ -88,11 +89,23 @@
   tag.setAttribute("aria-hidden", "true");
   tag.textContent = "View";
   document.body.appendChild(tag);
+  tag.style.zIndex = 12; // above the big gallery too
+  // What the tag says over something: a photo on a work's screen or in a big gallery says what is in it
+  // ("Reflective hat, worn"), a book on its screen says "View" (a click opens it big)
+  const tagText = (target) => {
+    if (target.closest(".lightbox")) {
+      const photo = target.closest(".lightbox-photo");
+      return photo ? describe(photo) : "";
+    }
+    if (target.closest(".project-panel .photo-panel-photo .book")) return "View";
+    const photo = target.closest(PHOTOS_ON_A_SCREEN);
+    return photo ? describe(photo) || "View" : "";
+  };
   document.addEventListener("pointermove", (event) => {
-    const overPhoto = event.pointerType === "mouse" && gallery.hidden && event.target.closest(PHOTOS_ON_A_SCREEN);
-    tag.classList.toggle("is-shown", Boolean(overPhoto));
-    // It says what is in the photo ("Reflective hat, worn"; "View" if a photo has no description)
-    if (overPhoto) tag.textContent = describe(overPhoto) || "View";
+    const text = event.pointerType === "mouse" ? tagText(event.target) : "";
+    const overPhoto = text !== "";
+    tag.classList.toggle("is-shown", overPhoto);
+    if (overPhoto) tag.textContent = text;
     if (overPhoto) {
       // Next to the mouse, on its right; near the right edge of the screen, on its left (so it isn't cut)
       const roomOnRight = event.clientX + 14 + tag.offsetWidth < window.innerWidth - 8;
@@ -100,7 +113,9 @@
       tag.style.transform = `translate(${x}px, ${event.clientY + 22}px)`;
     }
   });
-  document.addEventListener("click", () => tag.classList.remove("is-shown"));
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest(".lightbox")) tag.classList.remove("is-shown");
+  });
 
   // A click on a photo on a work's screen opens it big
   document.addEventListener("click", (event) => {
