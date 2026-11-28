@@ -41,10 +41,13 @@ layoutEvenRows();
 for (const overlay of document.querySelectorAll(".photo-overlay")) {
   const photo = overlay.querySelector(".photo-box");
 
-  // Photography page (even rows) and rows with "data-always-open" (graphics page): open all the time.
-  // A click on a work opens its own screen (works-screens.js, project-panels.js),
-  // so the rows themselves do nothing. Their videos play
-  if (overlay.closest(".has-even-rows") || overlay.hasAttribute("data-always-open")) {
+  // Rows with "data-stays-closed" (graphics page): only their first part shows, and a click on the work
+  // opens its own screen (works-screens.js), so the row itself does nothing
+  if (overlay.hasAttribute("data-stays-closed")) continue;
+
+  // Photography page (even rows): open all the time. A click on a work opens
+  // its own screen (works-screens.js, project-panels.js), so the rows themselves do nothing. Their videos play
+  if (overlay.closest(".has-even-rows")) {
     overlay.classList.add("is-open");
     photo.setAttribute("aria-expanded", "true");
     for (const video of overlay.querySelectorAll(".photo-overlay-row > div video")) video.play();
@@ -105,7 +108,7 @@ for (const overlay of document.querySelectorAll(".photo-overlay")) {
 // also hears the click), without waiting for all the photos to load.
 // When everything has loaded, the page goes to the row once more (in case something above it moved)
 // (On the photography and graphics pages project-panels.js opens the work's own screen instead)
-const linkedRow = location.hash && document.querySelector(location.hash + ".photo-overlay:not(.has-even-rows *):not([data-always-open])");
+const linkedRow = location.hash && document.querySelector(location.hash + ".photo-overlay:not(.has-even-rows *):not([data-stays-closed])");
 if (linkedRow) {
   document.addEventListener("DOMContentLoaded", () => {
     linkedRow.querySelector(".photo-box").click();

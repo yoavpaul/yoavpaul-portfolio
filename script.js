@@ -7,7 +7,8 @@
 // feels the swatter coming and darts away.
 // Every squashed fly looks a little different: its own splat and its own crushed shape.
 //
-// On the home and index pages the fly rests on the name until the mouse touches it,
+// On the home and index pages the fly rests on the name until the mouse touches it
+// (on a touch screen it takes off by itself after 2.5 seconds),
 // and it only flies above the works (it never goes over them).
 
 // "let" because a new fly image replaces it after the old one is squashed
@@ -60,7 +61,14 @@ let timeLeft = 1.5; // seconds until it switches
 const SPEED_SCALE = Math.min(1, Math.max(0.4, window.innerWidth / 1440));
 const MIN_SPEED = 250 * SPEED_SCALE;
 const MAX_SPEED = 650 * SPEED_SCALE;
-const EDGE = 80; // how close to the edge before it turns back
+const EDGE = 80; // how close to the edge before it turns back (less on a small area, see update)
+
+// Touch screens (phones, tablets) have no mouse to scare the fly: on the pages with the big name
+// it takes off by itself after 2.5 seconds, and it flies more calmly (less wobble and shaking),
+// because on a small screen the wobble looks like a bug
+const touchOnly = window.matchMedia("(hover: none)").matches;
+const CALM = touchOnly ? 0.45 : 1;
+if (touchOnly && isHomePage) timeLeft = 2.5;
 
 function randomBetween(min, max) {
   return min + Math.random() * (max - min);
@@ -88,24 +96,27 @@ function update(seconds) {
   timeLeft -= seconds;
 
   if (!isFlying) {
-    // On pages with the big name the fly waits for the mouse instead
-    if (timeLeft <= 0 && !isHomePage) startFlying();
+    // On pages with the big name the fly waits for the mouse instead (not on a touch screen)
+    if (timeLeft <= 0 && (!isHomePage || touchOnly)) startFlying();
     return;
   }
 
   // Small wobble all the time, and sometimes a sharp turn
-  heading += randomBetween(-250, 250) * seconds;
-  if (Math.random() < 2 * seconds) {
-    heading += randomBetween(-120, 120);
+  heading += randomBetween(-250, 250) * CALM * seconds;
+  if (Math.random() < 2 * CALM * seconds) {
+    heading += randomBetween(-120, 120) * CALM;
   }
 
   // Near the edge of the area: turn back toward the middle
   const area = getArea();
   const width = area.width;
   const height = area.height;
-  if (x < EDGE || x > width - EDGE || y < EDGE || y > height - EDGE) {
+  // (it turns in a smooth curve, not all at once, so it doesn't zigzag at the edges)
+  const edge = Math.min(EDGE, Math.min(width, height) * 0.15);
+  if (x < edge || x > width - edge || y < edge || y > height - edge) {
     const angleToMiddle = Math.atan2(height / 2 - y, width / 2 - x) * (180 / Math.PI);
-    heading = angleToMiddle + randomBetween(-30, 30);
+    const turn = ((angleToMiddle - heading) % 360 + 540) % 360 - 180; // the short way round
+    heading += turn * Math.min(1, seconds * 5);
   }
 
   // Speed up and slow down a little
@@ -127,7 +138,7 @@ function update(seconds) {
 // Puts the fly image where the fly is
 function draw() {
   // A tiny shake while flying, like buzzing wings
-  const buzz = isFlying ? 1.5 : 0;
+  const buzz = isFlying ? 1.5 * CALM * CALM : 0;
   const drawX = x + randomBetween(-buzz, buzz);
   const drawY = y + randomBetween(-buzz, buzz);
 

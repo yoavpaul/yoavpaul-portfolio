@@ -1874,3 +1874,16 @@ body.has-dark-panel .panel-nav {
     line-height: 1.6;
   }
 }
+
+/* ===== Parallax (parallax.js): the picture moves a little inside its frame while the page scrolls ===== */
+.parallax-on .figma-column > .photo-overlay img,
+.parallax-on .figma-column > .photo-overlay video,
+.parallax-on .figma-column > .photo-box:not(.book) img {
+  transform: translateY(var(--parallax, 0px)) scale(var(--parallax-scale, 1));
+  will-change: transform;
+}
+
+/* (not the book inside the Soccer row: it stays still) */
+.parallax-on .figma-column > .photo-overlay .book img {
+  transform: none;
+}
