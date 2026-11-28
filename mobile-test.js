@@ -15,7 +15,7 @@
 
   if (localStorage.getItem("mobile-test") === "on") {
     document.documentElement.classList.add("test-mobile");
-    const phoneStyles = document.querySelector('link[href="phone.css"]');
+    const phoneStyles = document.querySelector('link[href^="phone.css"]');
     if (phoneStyles) phoneStyles.disabled = true;
 
     // In a branding project the parts are placed by --x (left to right): in the page that scrolls down
