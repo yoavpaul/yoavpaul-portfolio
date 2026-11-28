@@ -10,8 +10,9 @@
 
 {
   // The photos on a work's screen: photography (.photo-panel-photo) and branding (.panel-item)
-  const PHOTOS = ".photo-panel-photo img, .panel-item img";
-  const PHOTOS_ON_A_SCREEN = ".project-panel .photo-panel-photo img, .project-panel .panel-item img";
+  // (not the big photo of the festival's merchandise gallery: it is already big, merch-gallery.js)
+  const PHOTOS = ".photo-panel-photo img, .panel-item:not(.merch-big) img";
+  const PHOTOS_ON_A_SCREEN = ".project-panel .photo-panel-photo img, .project-panel .panel-item:not(.merch-big) img";
 
   const line = (path) => `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="${path}" fill="none" stroke="currentColor" stroke-width="1.25"/></svg>`;
 
@@ -77,6 +78,8 @@
   document.addEventListener("pointermove", (event) => {
     const overPhoto = event.pointerType === "mouse" && gallery.hidden && event.target.closest(PHOTOS_ON_A_SCREEN);
     tag.classList.toggle("is-shown", Boolean(overPhoto));
+    // A small photo of the merchandise gallery says what it is ("Reflective hat, worn"); the others say "View"
+    if (overPhoto) tag.textContent = overPhoto.closest(".merch-thumb") ? overPhoto.alt : "View";
     if (overPhoto) tag.style.transform = `translate(${event.clientX + 14}px, ${event.clientY + 22}px)`;
   });
   document.addEventListener("click", () => tag.classList.remove("is-shown"));

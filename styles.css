@@ -1992,3 +1992,35 @@ body.has-dark-panel .panel-nav {
   width: 12px;
   height: 12px;
 }
+
+/* ===== Merch gallery (merch-gallery.js, the festival's project screen): one big photo and small ones ===== */
+/* The big photo: a frame in the photo's shape, in the middle of its place, with the photo cut like in Figma */
+.merch-big {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.merch-frame {
+  position: relative;
+  overflow: hidden;
+}
+
+.merch-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.panel-item.merch-thumb {
+  cursor: pointer;
+  opacity: 0.5;
+  transition: opacity 0.2s;
+}
+
+.panel-item.merch-thumb:hover,
+.panel-item.merch-thumb.is-chosen {
+  opacity: 1;
+}
