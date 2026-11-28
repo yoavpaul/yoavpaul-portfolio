@@ -40,7 +40,10 @@
 
   // What is in a photo: its description (alt), without the work's name before ":"
   // ("Megi Solar: holding two tree trunks" -> "Holding two tree trunks")
+  // On the photography page only real names show (data-title, like "The Mother"), not what is in the photo
+  const onlyTitles = document.body.classList.contains("photography-page");
   const describe = (img) => {
+    if (onlyTitles) return img.dataset.title || "";
     const text = img.alt.includes(": ") ? img.alt.slice(img.alt.indexOf(": ") + 2) : img.alt;
     return text.charAt(0).toUpperCase() + text.slice(1);
   };
