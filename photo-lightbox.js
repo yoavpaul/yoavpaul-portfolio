@@ -39,11 +39,13 @@
   const show = (number) => {
     index = (number + photos.length) % photos.length;
     const photo = photos[index];
-    bigPhoto.src = photo.getAttribute("src"); // the full photo (not the small copy)
+    // The full photo (not the small copy). A photo can have its own file for the big view (data-big),
+    // like the festival logo: white on the black project screen, black here on the white
+    bigPhoto.src = photo.dataset.big || photo.getAttribute("src");
     bigPhoto.alt = photo.alt;
     // A photo that shows only part of its file (like Dissociative self: the file has white around it)
     // is cut the same way here, so it is big, not lost in the white
-    const isCropped = photo.classList.contains("is-cropped");
+    const isCropped = photo.classList.contains("is-cropped") && !photo.dataset.big;
     frame.classList.toggle("is-cropped", isCropped);
     if (isCropped) {
       const box = photo.parentElement.getBoundingClientRect();
