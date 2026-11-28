@@ -1370,6 +1370,55 @@ body.has-dark-panel .panel-nav {
   .project-panel > * {
     flex: none;
   }
+
+  /* The photos and books use almost all the height (960 of the 1069 Figma pixels, not 800),
+     and a work narrower than the screen (like 1+1=: the text and one book) stands in the middle */
+  .project-panel {
+    --panel-photo-height: 960;
+  }
+
+  .photo-panel-stage {
+    margin-inline: auto;
+  }
+
+  /* The text gets at least 200px, so it isn't squeezed into a narrow column */
+  .project-panel .photo-panel-text {
+    width: max(200px, calc(450 * var(--s)));
+  }
+
+  /* A screen with an exact layout from Figma (I'M HERE?, Soccer) is too small on a low screen:
+     here it is like the others: the text, then its parts in a row, as high as each other, in the middle */
+  .screen-stage {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--panel-photo-gap) * var(--s));
+    width: max-content;
+    margin-inline: auto;
+    padding: 0 calc(80 * var(--s)) 0 calc(30 * var(--s));
+    box-sizing: border-box;
+  }
+
+  .screen-stage > .screen-item {
+    position: relative;
+    left: auto;
+    top: auto;
+    flex: none;
+  }
+
+  .screen-stage > .screen-item[style*="--h"] {
+    width: auto;
+    height: calc(var(--panel-photo-height) * var(--s));
+    aspect-ratio: var(--w) / var(--h);
+  }
+
+  .screen-stage > .screen-item[data-part="text"] {
+    width: auto;
+    margin-right: calc((var(--panel-text-gap) - var(--panel-photo-gap)) * var(--s));
+  }
+
+  .screen-stage > .screen-label {
+    display: none; /* the small names over the parts: no room for them here */
+  }
 }
 
 /* "Turn your phone sideways": hidden on computers (phone.css shows it on upright phones) */
@@ -1763,7 +1812,7 @@ body.has-dark-panel .panel-nav {
   }
 
   .project-panel .photo-panel-text {
-    max-height: calc(var(--panel-height) - 2 * 120 * var(--s));
+    max-height: calc(var(--panel-photo-height) * var(--s));
     overflow-y: auto;
   }
 
