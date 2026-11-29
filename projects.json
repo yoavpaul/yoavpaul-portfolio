@@ -37,7 +37,7 @@
     {
       "slug": "im-here",
       "title": "I’M HERE?",
-      "indexTitle": "Tartoctober posters",
+      "indexTitle": "I’M HERE?",
       "category": "Graphics",
       "page": "graphics.html#im-here",
       "order": 10,
@@ -52,7 +52,7 @@
     {
       "slug": "monsters-under-the-bed",
       "title": "Monsters Under The Bed - Guy Jarzin",
-      "indexTitle": "Monsters under the bed",
+      "indexTitle": "Monsters Under The Bed - Guy Jarzin",
       "category": "Photography",
       "page": "photography.html#monsters-under-the-bed",
       "order": 6,
@@ -93,8 +93,8 @@
     },
     {
       "slug": "soccer-joint",
-      "title": "Soccer - Joint",
-      "indexTitle": "football - joint",
+      "title": "On The Lines",
+      "indexTitle": "On The Lines",
       "category": "Graphics",
       "page": "graphics.html#soccer-joint",
       "order": 9,
@@ -109,7 +109,7 @@
     {
       "slug": "megi-solar",
       "title": "Megi Solar",
-      "indexTitle": "Megi solar",
+      "indexTitle": "Megi Solar",
       "category": "Photography",
       "page": "photography.html#megi-solar",
       "order": 7,

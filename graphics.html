@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Graphics – Yoav Paul</title>
-  <link rel="stylesheet" href="styles.css?v=2026113001">
+  <link rel="stylesheet" href="styles.css?v=2026113002">
   <!-- The phone version: only on screens up to 700px wide -->
-  <link rel="stylesheet" href="phone.css?v=2026113001" media="(max-width: 700px)">
+  <link rel="stylesheet" href="phone.css?v=2026113002" media="(max-width: 700px)">
   <!-- TEST for phones (only with ?mobile=test in the address, see the file) -->
-  <script src="mobile-test.js?v=2026113001"></script>
+  <script src="mobile-test.js?v=2026113002"></script>
 </head>
 <body class="graphics-page">
   <!-- Top bar (stays at the top while scrolling, with a soft blur behind it):
@@ -69,31 +69,31 @@
     <p class="photo-caption from-left" style="--left: 565.5; --space-before: 33; --left-open: 478; --space-open: 28; --width: 391; --height: 38;"><button class="caption-button" type="button" aria-expanded="false" aria-controls="text-im-here" data-row="im-here">I’M HERE?</button></p>
 
     <aside class="project-text" id="text-im-here" style="--top: 847;" hidden>
-      <h2>I’m Here? — Lino Prints Series</h2>
+      <h2>I’M HERE?</h2>
       <p class="has-line-space">A series of three lino prints originally created for the entrance exams to Weißensee Academy of Art Berlin, later exhibited at Bezalel as part of the “I Am Here” exhibition, Inspired by the work of Israeli designer David Tartakover.<br>
         The prints reflect the Israeli reality of the past three years and invite viewers to connect from both Israeli and Palestinian perspectives, using familiar symbols and colors that speak to shared cultural identities.</p>
       <p class="is-medium has-space">I Am Here Exhibition, Bezalel Academy of Arts and Design, inspired by the work of Israeli designer David Tartakover.</p>
       <p class="is-medium">2026</p>
     </aside>
 
-    <!-- On The Line - Soccer: the notebook (scans), it turns its pages like the 1+1= book (book-pages.js).
+    <!-- On The Lines: the notebook (scans), it turns its pages like the 1+1= book (book-pages.js).
          images/soccer-joint-page-00.webp is the cover, 01 to 15 the pages, 16 the back cover (white background).
          Like I'M HERE?: on the page only the notebook shows; on its own screen also the poster moving (a screen recording)
-         and the poster (Figma frame "On The Line - Soccer"), both with a thin light-gray line around them.
+         and the poster (Figma frame "On The Lines"), both with a thin light-gray line around them.
          They are 57 apart: the first space is measured from where the notebook's pages end
          (its pictures have about 54 white pixels on the right out of 1360), not from the edge of its box.
          The row is placed for the first layout (notebook 886 wide = the Figma frame x 886 / 851);
          in the text layout the notebook is 851 wide, so --scale-open = 851 / 886 -->
     <div id="soccer-joint" class="photo-overlay from-left" data-stays-closed style="--left: 410; --space-before: 50; --left-open: 442; --space-open: 96; --scale-open: 0.9605;">
       <div class="photo-overlay-row" style="--width: 2147.8;">
-        <span class="photo-box book" data-files="images/soccer-joint-page-" data-pages="17" data-name="On The Line - Soccer" data-back-cover tabindex="0" role="button" aria-label="On The Line - Soccer, click to turn the pages" style="--width: 886; --height: 667; --width-open: 851; --height-open: 641;">
-          <img src="images/soccer-joint-page-00.webp" width="1360" height="1024" alt="On The Line - Soccer, the cover">
+        <span class="photo-box book" data-files="images/soccer-joint-page-" data-pages="17" data-name="On The Lines" data-back-cover tabindex="0" role="button" aria-label="On The Lines, click to turn the pages" style="--width: 886; --height: 667; --width-open: 851; --height-open: 641;">
+          <img src="images/soccer-joint-page-00.webp" width="1360" height="1024" alt="On The Lines, the cover">
         </span>
-        <div class="has-line" style="--x: 909.9; --y: 72.9; --w: 804.8; --h: 471.6;"><video src="images/soccer-joint-poster-motion.mp4" poster="images/soccer-joint-poster-motion-poster.webp" muted loop playsinline preload="none" aria-label="On The Line - Soccer, the poster moving"></video></div>
-        <div class="has-line" style="--x: 1774.1; --y: 20.8; --w: 373.8; --h: 534.1;"><img src="images/poster-joint-soccer.webp" width="1680" height="2400" alt="On The Line - Soccer poster" loading="lazy"></div>
+        <div class="has-line" style="--x: 909.9; --y: 72.9; --w: 804.8; --h: 471.6;"><video src="images/soccer-joint-poster-motion.mp4" poster="images/soccer-joint-poster-motion-poster.webp" muted loop playsinline preload="none" aria-label="On The Lines, the poster moving"></video></div>
+        <div class="has-line" style="--x: 1774.1; --y: 20.8; --w: 373.8; --h: 534.1;"><img src="images/poster-joint-soccer.webp" width="1680" height="2400" alt="On The Lines poster" loading="lazy"></div>
       </div>
     </div>
-    <p class="photo-caption from-left" style="--left: 448; --left-open: 478; --space-open: -24; --width: 388; --height: 23;"><button class="caption-button" type="button" aria-expanded="false" aria-controls="text-soccer-joint" data-row="soccer-joint">On The Line - Soccer</button></p>
+    <p class="photo-caption from-left" style="--left: 448; --left-open: 478; --space-open: -24; --width: 388; --height: 23;"><button class="caption-button" type="button" aria-expanded="false" aria-controls="text-soccer-joint" data-row="soccer-joint">On The Lines</button></p>
 
     <aside class="project-text" id="text-soccer-joint" hidden>
       <h2>On The Lines</h2>
@@ -146,20 +146,20 @@
   </p>
 
   <!-- The works open on screens of their own (see the file) -->
-  <script src="works-screens.js?v=2026113001"></script>
-  <script src="photo-overlays.js?v=2026113001"></script>
-  <script src="book-pages.js?v=2026113001"></script>
+  <script src="works-screens.js?v=2026113002"></script>
+  <script src="photo-overlays.js?v=2026113002"></script>
+  <script src="book-pages.js?v=2026113002"></script>
   <!-- A click on a book on its screen opens it big (see the file) -->
-  <script src="book-viewer.js?v=2026113001"></script>
-  <script src="project-panels.js?v=2026113001"></script>
+  <script src="book-viewer.js?v=2026113002"></script>
+  <script src="project-panels.js?v=2026113002"></script>
   <!-- A click on a photo on a work's screen opens it big, with arrows between the work's photos -->
-  <script src="photo-lightbox.js?v=2026113001"></script>
+  <script src="photo-lightbox.js?v=2026113002"></script>
   <!-- Each work moves a little with its frame while the page scrolls (see the file) -->
-  <script src="parallax.js?v=2026113001"></script>
-  <script src="panel-nav.js?v=2026113001"></script>
-  <script src="top-bar-menu.js?v=2026113001"></script>
-  <script src="top-bar-blur.js?v=2026113001"></script>
+  <script src="parallax.js?v=2026113002"></script>
+  <script src="panel-nav.js?v=2026113002"></script>
+  <script src="top-bar-menu.js?v=2026113002"></script>
+  <script src="top-bar-blur.js?v=2026113002"></script>
   <!-- A click on "YP" turns it into a fly that flies off to the home page -->
-  <script src="yp-fly.js?v=2026113001"></script>
+  <script src="yp-fly.js?v=2026113002"></script>
 </body>
 </html>
