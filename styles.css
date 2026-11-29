@@ -339,6 +339,36 @@ body {
   margin-top: var(--bar-line-gap);
 }
 
+/* The small arrow next to "Index" that closes / opens the menu (top-bar-menu.js).
+   It sits just after the word (outside its box), so "Index" stays in the middle */
+.menu-fold {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  transform: translateY(-50%);
+  display: flex;
+  margin: 0 0 0 2px;
+  padding: 2px;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.menu-fold svg {
+  width: 0.8em;
+  height: 0.8em;
+}
+
+.menu-fold:hover {
+  color: var(--color-accent);
+}
+
+/* Closed: only "Index" (and its arrow) stays */
+.top-bar-left.is-folded > :not(:first-child) {
+  display: none;
+}
+
 /* "Next: Graphics ›" at the end of a category page, in the middle (top-bar-menu.js) */
 .next-category {
   margin: calc(120 * var(--px)) 0 calc(80 * var(--px));
