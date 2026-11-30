@@ -47,6 +47,13 @@
   left: 50%;
 }
 
+/* Where the menu is one line ("Over view / Index": home, Index and Contact pages), YP moves a little to the right,
+   so the space between "Index" and YP is the same as between YP and "Contact".
+   37px = half the difference between the two widths ("Over view / Index" ≈ 133px, "Contact" ≈ 59px) */
+.top-bar:not(:has(.is-current)) .top-bar-name {
+  left: calc(50% + 37px);
+}
+
 .top-bar-contact,
 .branding-page .top-bar-contact,
 .photography-page .top-bar-contact,
