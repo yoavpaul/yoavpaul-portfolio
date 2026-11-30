@@ -7,9 +7,10 @@
 
 /* ===== Top bar (all pages) =====
    On phones the three parts sit by the edges: the menu on the left, YP in the middle,
-   Contact on the right. The words are 17px and the bar is 56px high, easy to tap with a finger */
+   Contact on the right. The words are 16px and the bar is 56px high, easy to tap with a finger
+   (each link also has a bigger invisible area to tap, see below) */
 .top-bar {
-  --size-nav: 17px;
+  --size-nav: 16px;
   height: 56px;
 }
 
@@ -45,13 +46,6 @@
 .top-bar-name {
   top: 14px;
   left: 50%;
-}
-
-/* Where the menu is one line ("Over view / Index": home, Index and Contact pages), YP moves a little to the right,
-   so the space between "Index" and YP is the same as between YP and "Contact".
-   37px = half the difference between the two widths ("Over view / Index" ≈ 133px, "Contact" ≈ 59px) */
-.top-bar:not(:has(.is-current)) .top-bar-name {
-  left: calc(50% + 37px);
 }
 
 .top-bar-contact,
