@@ -7,15 +7,31 @@
 
 /* ===== Top bar (all pages) =====
    On phones the three parts sit by the edges: the menu on the left, YP in the middle,
-   Contact on the right. The words are 15px, big enough to tap */
+   Contact on the right. The words are 17px and the bar is 56px high, easy to tap with a finger */
 .top-bar {
-  --size-nav: 15px;
-  height: 44px;
+  --size-nav: 17px;
+  height: 56px;
+}
+
+/* A bigger, invisible area to tap around each link of the bar (it doesn't move or change anything you see) */
+.top-bar a:not(.top-bar-name, .top-bar-contact) {
+  position: relative; /* YP and Contact are already placed */
+}
+
+.top-bar a::after {
+  content: "";
+  position: absolute;
+  inset: -10px -8px;
+}
+
+/* The small arrow next to "Index" stays above the tap area of "Index", so it can still be tapped */
+.menu-fold {
+  z-index: 1;
 }
 
 .top-bar-left,
 .top-bar-left:has(.is-current) {
-  top: 14px;
+  top: 18px;
   left: var(--space-page);
   transform: none;
   text-align: left;
@@ -27,7 +43,7 @@
 }
 
 .top-bar-name {
-  top: 11px;
+  top: 14px;
   left: 50%;
 }
 
@@ -35,7 +51,7 @@
 .branding-page .top-bar-contact,
 .photography-page .top-bar-contact,
 .graphics-page .top-bar-contact {
-  top: 14px;
+  top: 18px;
   left: auto;
   right: var(--space-page);
   transform: none;
@@ -50,7 +66,7 @@
 
 /* The big name fills the width of the screen (its width is 4.654 times its font size) */
 .hero {
-  padding-top: 64px;
+  padding-top: 76px;
 }
 
 .hero-title {
@@ -84,6 +100,29 @@
   /* A work can have its own size and place on the phone (phoneSize / phoneAlign in projects.json) */
   height: var(--item-height-phone, var(--item-height, 100%));
   align-self: var(--item-align-phone, var(--item-align, center));
+}
+
+/* The home page fills the whole screen: the name and "Catch ME" at the top,
+   and the row of works grows to take all the space that is left (no empty half under it).
+   svh = the screen height when the browser bars are shown */
+.home-page {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto auto 1fr; /* the name, "Catch ME", the row of works */
+}
+
+.home-page .carousel-section {
+  display: grid;
+  grid-template-rows: 1fr auto; /* the row of works, "Random / Index" */
+  margin-top: 28px;
+  padding-bottom: 20px;
+}
+
+.home-page .carousel {
+  height: auto;
+  min-height: 90vw; /* a square work is at least 90% of the screen width */
+  max-height: 140vw; /* on a very tall screen the works don't get huge */
 }
 
 /* "Random / Index" under the row */
@@ -124,7 +163,7 @@
 
 /* Index page: the screen of works as high as the home page row (no hover on phones, so no preview) */
 .index-page .index-categories {
-  padding-top: 64px; /* room for the top bar */
+  padding-top: 76px; /* room for the top bar */
 }
 
 .index-screen .carousel {
@@ -167,14 +206,14 @@
 /* ===== The project title is in the page flow ===== */
 .project-header {
   height: auto;
-  padding-top: 52px; /* room for the top bar (44px high on phones) */
+  padding-top: 64px; /* room for the top bar (56px high on phones) */
 }
 
 /* On the category pages the menu has 4 lines (Index and the 3 categories), so the title starts under it */
 .branding-page .project-header,
 .photography-page .project-header,
 .graphics-page .project-header {
-  padding-top: 96px;
+  padding-top: 116px;
 }
 
 .project-title {
