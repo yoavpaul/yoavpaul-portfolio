@@ -106,23 +106,23 @@
    and the row of works grows to take all the space that is left (no empty half under it).
    svh = the screen height when the browser bars are shown */
 .home-page {
-  min-height: 100vh;
-  min-height: 100svh;
+  height: 100vh;
+  height: 100svh; /* exactly the screen: no scrolling down on the home page */
   display: grid;
-  grid-template-rows: auto auto 1fr; /* the name, "Catch ME", the row of works */
+  /* the name, "Catch ME", the row of works (minmax(0, 1fr) = only the space that is left, never more) */
+  grid-template-rows: auto auto minmax(0, 1fr);
 }
 
 .home-page .carousel-section {
   display: grid;
-  grid-template-rows: 1fr auto; /* the row of works, "Random / Index" */
+  grid-template-rows: minmax(0, 1fr) auto; /* the row of works, "Random / Index" */
   margin-top: 28px;
   padding-bottom: 20px;
 }
 
 .home-page .carousel {
   height: auto;
-  min-height: 90vw; /* a square work is at least 90% of the screen width */
-  max-height: 140vw; /* on a very tall screen the works don't get huge */
+  max-height: 120vw; /* on a very tall screen the works don't get huge */
 }
 
 /* "Random / Index" under the row */
