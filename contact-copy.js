@@ -3,7 +3,7 @@
 // A click on the email copies it too (it doesn't open the email app).
 // On a phone or tablet (no mouse) a tap on them shows the "Copy" button instead,
 // and a tap anywhere else hides it.
-// A click on "Copy" copies the email / number, the button says "Copied" for 2 seconds
+// A click on "Copy" copies the email / number, the button says "Copied" in red for 2 seconds
 // (even if the mouse moves away), and then it hides (until the mouse leaves and comes back).
 // (It shows by the keyboard too, with Tab: ":focus-visible" in styles.css. A mouse click
 // doesn't count, so "Copy" doesn't stay after the mouse moves away.)
@@ -59,12 +59,14 @@
     button.addEventListener("click", async () => {
       await copyText(button.dataset.copy);
       button.textContent = "Copied";
+      button.classList.add("is-done"); // red (styles.css)
       contact.classList.add("is-showing-copy"); // "Copied" stays 2 seconds, even if the mouse moves away
       setTimeout(() => {
         // Then it hides. If the mouse is still there, it stays hidden until the mouse leaves
         if (contact.matches(":hover")) contact.classList.add("is-copied");
         contact.classList.remove("is-showing-copy");
         button.textContent = "Copy";
+        button.classList.remove("is-done");
       }, 2000);
     });
 

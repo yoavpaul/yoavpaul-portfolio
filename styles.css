@@ -1817,6 +1817,11 @@ body.has-dark-panel .panel-nav {
   color: var(--color-accent);
 }
 
+/* After copying, "Copied" is red, so you know it worked (contact-copy.js adds "is-done" for 2 seconds) */
+.copy-button.is-done {
+  color: var(--color-accent);
+}
+
 .about-text {
   top: calc(var(--top) * var(--px));
   left: calc(231 * var(--px));

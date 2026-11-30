@@ -267,12 +267,20 @@
   margin-top: 1.6em;
 }
 
-/* "Copy" shows under the email / phone, in the middle (there is no room next to them) */
+/* "Copy" sits right next to the email / phone, like on a computer, a little closer */
 .copy-holder {
-  top: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 8px 0 0;
+  padding-left: 8px;
+}
+
+/* A bigger, invisible area to tap around "Copy" (it doesn't move anything you see) */
+.copy-button {
+  position: relative;
+}
+
+.copy-button::after {
+  content: "";
+  position: absolute;
+  inset: -12px -8px;
 }
 
 /* "Turn your phone sideways" over an open project (Branding) or row (Photography), on a phone held upright.
